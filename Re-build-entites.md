@@ -17,6 +17,7 @@ Step 4: Add @NotNull to Foreing keys listed below:
 
 PersonaCli:
            Estado
-           Other
+PersonaSucursal:
+           Estado
 
 
