@@ -15,6 +15,8 @@ Step 3: Add getsexoString method in PersonasCli entity:
 
 Step 4: Add @NotNull to Foreing keys listed below:
 
-Estado in PersonaCli
+PersonaCli:
+           Estado
+           Other
 
 
