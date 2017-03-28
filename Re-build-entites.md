@@ -26,5 +26,12 @@ PersonaSucursal:
 
            Estado
 
+Step 5: Add isLocked method in persona sucursal entity:
 
+    public boolean isLocked(){
+        if(Objects.equals(estado.getIdEstado(), Constants.STATUS_BLOCKED)){
+            return true;
+        }
+        return false;
+    }
 
