@@ -6,7 +6,10 @@ Step 2: Create entities selecting "list" for foreing keys, and "lazy" for load f
 
 Step 3: Add getsexoString method in PersonasCli entity:
 
- public String getSexoString() {
+public String getSexoString() {
+        if(sexo==null){
+            return "-";
+        }
         if(sexo){
             return "M";
         }
