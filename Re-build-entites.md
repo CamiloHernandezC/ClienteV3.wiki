@@ -4,9 +4,11 @@ Step 1: Erase entities
 
 Step 2: Create entities selecting "list" for foreing keys, and "lazy" for load foreign keys.
 
-Step 3: Add getsexoString method in PersonasCli entity:
+Step 3: Make Persona Cli and Persona Sucursal extends AbstractEntity
 
-public String getSexoString() {
+Step 4: Add below methods in PersonasCli entity:
+
+    public String getSexoString() {
         if(sexo==null){
             return "-";
         }
@@ -16,7 +18,31 @@ public String getSexoString() {
         return "F";
     }
 
-Step 4: Add @NotNull to Foreing keys listed below:
+    @Override
+    public Long getPrimaryKey() {
+        return Long.valueOf(idPersona);
+    }
+
+    @Override
+    public void setPrimaryKey(Long primaryKey) {
+        idPersona = String.valueOf(primaryKey);
+    }
+
+    @Override
+    public void setUser(PersonasCli user) {
+        usuario = user.getIdPersona();
+    }
+
+Step 5: Add below methods in Persona Sucursal entity:
+
+    public boolean isLocked(){
+        if(Objects.equals(estado.getIdEstado(), Constants.STATUS_BLOCKED)){
+            return true;
+        }
+        return false;
+    }
+
+Step 6: Add @NotNull to Foreing keys listed below:
 
 PersonaCli:
 
@@ -26,12 +52,12 @@ PersonaSucursal:
 
            Estado
 
-Step 5: Add isLocked method in persona sucursal entity:
+Step 7: Add @Override annotation to listed methods:
 
-    public boolean isLocked(){
-        if(Objects.equals(estado.getIdEstado(), Constants.STATUS_BLOCKED)){
-            return true;
-        }
-        return false;
-    }
+PersonaCli:
 
+           setFecha
+
+PersonaSucursal:
+
+           Estado
