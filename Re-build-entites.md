@@ -29,7 +29,7 @@ Step 4: Add below methods in PersonasCli entity:
     }
 
     @Override
-    public void setUser(PersonasCli user) {
+    public void setUsuario(PersonasCli user) {
         usuario = user.getIdPersona();
     }
 
@@ -40,6 +40,17 @@ Step 5: Add below methods in Persona Sucursal entity:
             return true;
         }
         return false;
+    }
+
+    @Override
+    public Long getPrimaryKey() {
+        //Nothing to do here
+        return null;
+    }
+
+    @Override
+    public void setPrimaryKey(Long primaryKey) {
+        //Nothing to do here
     }
 
 Step 6: Add @NotNull to Foreing keys listed below:
@@ -60,4 +71,5 @@ PersonaCli:
 
 PersonaSucursal:
 
-           Estado
+           setFecha
+           setUsuario
