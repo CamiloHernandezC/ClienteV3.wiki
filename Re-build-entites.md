@@ -4,9 +4,9 @@ Step 1: Erase entities
 
 Step 2: Create entities selecting "list" for foreing keys, and "lazy" for load foreign keys.
 
-Step 3: Make Persona Cli and Persona Sucursal extends AbstractEntity
+Step 3: Make Personas and Personas_Sucursal extends AbstractEntity
 
-Step 4: Add below methods in PersonasCli entity:
+Step 4: Add below methods in Personas entity:
 
     public String getSexoString() {
         if(sexo==null){
@@ -19,21 +19,26 @@ Step 4: Add below methods in PersonasCli entity:
     }
 
     @Override
-    public Long getPrimaryKey() {
-        return Long.valueOf(idPersona);
+    public int getPrimaryKey() {
+        return idPersona;
     }
 
     @Override
-    public void setPrimaryKey(Long primaryKey) {
-        idPersona = String.valueOf(primaryKey);
+    public void setPrimaryKey(int primaryKey) {
+        idPersona = primaryKey;
     }
 
     @Override
-    public void setUsuario(PersonasCli user) {
+    public void setUser(Personas user) {
         usuario = user.getIdPersona();
     }
+    
+    @Override
+    public void setDate(Date date) {
+        fecha = date;
+    }
 
-Step 5: Add below methods in Persona Sucursal entity:
+Step 5: Add below methods in PersonasSucursal entity:
 
     public boolean isLocked(){
         if(Objects.equals(estado.getIdEstado(), Constants.STATUS_BLOCKED)){
@@ -43,33 +48,32 @@ Step 5: Add below methods in Persona Sucursal entity:
     }
 
     @Override
-    public Long getPrimaryKey() {
+    public int getPrimaryKey() {
         //Nothing to do here
-        return null;
+        return 0;
     }
 
     @Override
-    public void setPrimaryKey(Long primaryKey) {
+    public void setPrimaryKey(int primaryKey) {
         //Nothing to do here
+    }
+
+    @Override
+    public void setUser(Personas user) {
+        usuario = user;
+    }
+
+    @Override
+    public void setDate(Date date) {
+        fecha = date;
     }
 
 Step 6: Add @NotNull to Foreing keys listed below:
 
-PersonaCli:
+Persona:
 
            Estado
 
 PersonaSucursal:
 
            Estado
-
-Step 7: Add @Override annotation to listed methods:
-
-PersonaCli:
-
-           setFecha
-
-PersonaSucursal:
-
-           setFecha
-           setUsuario
