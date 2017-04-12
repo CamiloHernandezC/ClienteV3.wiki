@@ -81,15 +81,18 @@ PersonaSucursal:
 step 7: Replate below code in MovPersonas entity:
 
 This:
-@JoinColumn(name = "Id_Persona", referencedColumnName = "Id_Persona")
+
+    @JoinColumn(name = "Id_Persona", referencedColumnName = "Id_Persona")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private PersonasSucursal idPersona;
+
     @JoinColumn(name = "Sucursal", referencedColumnName = "Sucursal")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private PersonasSucursal sucursal;
 
 With:
-@JoinColumns({
+
+    @JoinColumns({
         @JoinColumn(name = "Id_Persona", referencedColumnName = "Id_Persona"),
         @JoinColumn(name = "Sucursal", referencedColumnName = "Sucursal")})
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
@@ -100,12 +103,15 @@ Step 8: Fix problems in MovPersona entity and add getter and setter for personas
 Step 9: replace code in PersonaSucursal entity and fix problems that appears:
 
 this:
-@OneToMany(cascade = CascadeType.ALL, mappedBy = "idPersona", fetch = FetchType.LAZY)
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPersona", fetch = FetchType.LAZY)
     private List<MovPersonas> movPersonasList;
+
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sucursal", fetch = FetchType.LAZY)
     private List<MovPersonas> movPersonasList1;
 
 with:
-@OneToMany(cascade = CascadeType.ALL, mappedBy = "personasSucursal", fetch = FetchType.LAZY)
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasSucursal", fetch = FetchType.LAZY)
     private List<MovPersonas> movPersonasList;
     
