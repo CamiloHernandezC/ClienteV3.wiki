@@ -15,9 +15,6 @@ Step 3: Edit Theme entity:
 
 Step 4: Edit Persona entity:
 
-    Add @NotNull notation to Estado paped attribute.
-
-
     Make persona entity extend from AbstractEntity
 
     Then add below code:
@@ -58,7 +55,23 @@ Step 4: Edit Persona entity:
         estado = new Estados(STATUS_INACTIVE);
     }
 
-Step 5: make PersonaSucursal extends from AbstractEntity
+Step 5: Edit PersonaSucural entity:
+
+    Add @NotNull notation to Estado attribute.
+
+    Replace this code:
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPersona", fetch = FetchType.LAZY)
+    private List<MovPersonas> movPersonasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sucursal", fetch = FetchType.LAZY)
+    private List<MovPersonas> movPersonasList1;
+
+    For this:
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasSucursal", fetch = FetchType.LAZY)
+    private List<MovPersonas> movPersonasList;
+
+    Make PersonaSucursal extends from AbstractEntity
 
     Then, add below code:
 
