@@ -4,4 +4,4 @@ Step 1: Erase entities
 
 Step 2: Create entities selecting "list" for foreing keys, and "lazy" for load foreign keys.
 
-Step 3: Replace Persona, Persona_Sucursal and Mov_Persona entities for corresponding file in github code page.
+Step 3: Replace Persona, Persona_Sucursal, Mov_Persona and Theme entities for corresponding file in github code page.
