@@ -15,9 +15,13 @@ Step 3: Edit Theme entity:
 
 Step 4: Edit Persona entity:
 
-    make persona entity extend from AbstractEntity
+    Add @NotNull notation to Estado paped attribute.
+
+
+    Make persona entity extend from AbstractEntity
 
     Then add below code:
+
 
     public String getSexoString() {
         if (sexo == null) {
