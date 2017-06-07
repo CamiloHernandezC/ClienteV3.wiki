@@ -90,3 +90,26 @@ Step 5: make PersonaSucursal extends from AbstractEntity
     public void setStatus(Integer STATUS_INACTIVE) {
         estado = new Estados(STATUS_INACTIVE);
     }
+
+Step 6: Replace code in MovPersona entity:
+
+    This: 
+    
+    @JoinColumn(name = "Id_Persona", referencedColumnName = "Id_Persona")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private PersonasSucursal idPersona;
+    @JoinColumn(name = "Sucursal", referencedColumnName = "Sucursal")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private PersonasSucursal sucursal;
+
+    Or the PersonasSucursal reference code.
+
+    for:
+
+    @JoinColumns({
+        @JoinColumn(name = "Id_Persona", referencedColumnName = "Id_Persona"),
+        @JoinColumn(name = "Sucursal", referencedColumnName = "Sucursal")})
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private PersonasSucursal personasSucursal;
+
+    Then fix problems, and add getter and setter for personasSucursal atribute.
