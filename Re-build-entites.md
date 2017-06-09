@@ -130,3 +130,24 @@ Step 6: Replace code in MovPersona entity:
     private PersonasSucursal personasSucursal;
 
     Then fix problems, and add getter and setter for personasSucursal atribute.
+
+Step 7: Edit Cardex entity:
+
+    Replace this code:
+
+    @JoinColumn(name = "Sucursal", referencedColumnName = "Id_Sucursal")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaterialesSucursal sucursal;
+    @JoinColumn(name = "Id_Material", referencedColumnName = "Id_Material")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaterialesSucursal idMaterial;
+
+    For this other:
+
+    @JoinColumns({
+        @JoinColumn(name = "Id_Material", referencedColumnName = "Id_Material"),
+        @JoinColumn(name = "Sucursal", referencedColumnName = "Id_Sucursal")})
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaterialesSucursal materialesSucursal;
+
+    Then fix problems, and add getter and setter for materialesSucursal atribute.
