@@ -133,12 +133,7 @@ Step 6: Replace code in MovPersona entity:
 
 Step 7: Edit Cardex entity:
 
-    Delete one reference to cardexList and modify the remaining one to look like this:
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialesSucursal", fetch = FetchType.LAZY)
-    private List<Cardex> cardexList;
-
-    Later, replace this code:
+    Replace this code:
 
     @JoinColumn(name = "Sucursal", referencedColumnName = "Id_Sucursal")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
@@ -156,3 +151,32 @@ Step 7: Edit Cardex entity:
     private MaterialesSucursal materialesSucursal;
 
     Then fix problems, and add getter and setter for materialesSucursal atribute.
+
+Step 8: Edit Inventario entity:
+
+    replace this code:
+    
+    @JoinColumn(name = "Material", referencedColumnName = "Id_Material")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaterialesSucursal material;
+    @JoinColumn(name = "Sucursal", referencedColumnName = "Id_Sucursal")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaterialesSucursal sucursal;
+
+    For this one:
+
+    @JoinColumns({
+        @JoinColumn(name = "Material", referencedColumnName = "Id_Material"),
+        @JoinColumn(name = "Sucursal", referencedColumnName = "Id_Sucursal")})
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaterialesSucursal materialesSucursal;
+
+    Then fix problems, and add getter and setter for materialesSucursal atribute.
+
+Step 10: Edit Materiales Sucursal entity:
+
+    Delete one reference to cardexList and modify the remaining one to look like this:
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialesSucursal", fetch = FetchType.LAZY)
+    private List<Cardex> cardexList;
+
