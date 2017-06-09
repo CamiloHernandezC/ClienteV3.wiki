@@ -133,7 +133,12 @@ Step 6: Replace code in MovPersona entity:
 
 Step 7: Edit Cardex entity:
 
-    Replace this code:
+    Delete one reference to cardexList and modify the remaining one to look like this:
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialesSucursal", fetch = FetchType.LAZY)
+    private List<Cardex> cardexList;
+
+    Later, replace this code:
 
     @JoinColumn(name = "Sucursal", referencedColumnName = "Id_Sucursal")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
@@ -142,7 +147,7 @@ Step 7: Edit Cardex entity:
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private MaterialesSucursal idMaterial;
 
-    For this other:
+    For this one:
 
     @JoinColumns({
         @JoinColumn(name = "Id_Material", referencedColumnName = "Id_Material"),
