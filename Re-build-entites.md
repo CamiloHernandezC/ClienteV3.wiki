@@ -180,3 +180,8 @@ Step 10: Edit Materiales Sucursal entity:
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialesSucursal", fetch = FetchType.LAZY)
     private List<Cardex> cardexList;
 
+    Repeat for inventarioList:
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialesSucursal", fetch = FetchType.LAZY)
+    private List<Inventario> inventarioList;
+
