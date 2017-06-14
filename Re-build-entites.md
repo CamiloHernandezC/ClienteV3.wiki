@@ -108,7 +108,36 @@ Step 5: Edit PersonaSucural entity:
         estado = new Estados(STATUS_INACTIVE);
     }
 
-Step 6: Replace code in MovPersona entity:
+Step 6: Edit MovPersona entity
+
+    Make entity extends from AbstractEntity
+
+    Add this code to MovPersona entity:
+
+    @Override
+    public int getPrimaryKey() {
+        return idMovPersona;
+    }
+
+    @Override
+    public void setPrimaryKey(int primaryKey) {
+        idMovPersona = primaryKey;
+    }
+
+    @Override
+    public void setUser(Personas user) {
+        usuario = user;
+    }
+
+    @Override
+    public void setDate(Date date) {
+        fecha = date;
+    }
+
+    @Override
+    public void setStatus(Integer STATUS_INACTIVE) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
 
     This: 
     
@@ -130,6 +159,8 @@ Step 6: Replace code in MovPersona entity:
     private PersonasSucursal personasSucursal;
 
     Then fix problems, and add getter and setter for personasSucursal atribute.
+
+    
 
 Step 7: Edit Cardex entity:
 
